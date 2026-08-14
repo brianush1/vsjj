@@ -1,0 +1,545 @@
+{
+  "name": "vsjj",
+  "displayName": "vsjj",
+  "description": "VS Code extension for Jujutsu (jj) support",
+  "version": "1.0.0",
+  "publisher": "brianush1",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brianush1/vsjj.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:.jj"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vsjj.newChange",
+        "title": "New Change",
+        "category": "Jujutsu",
+        "icon": "$(add)"
+      },
+      {
+        "command": "vsjj.refreshRepositories",
+        "title": "Refresh",
+        "category": "Jujutsu",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vsjj.sync",
+        "title": "Sync",
+        "category": "Jujutsu",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "vsjj.fetch",
+        "title": "Fetch",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.checkout",
+        "title": "Checkout",
+        "category": "Jujutsu",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "vsjj.clone",
+        "title": "Clone",
+        "category": "Jujutsu",
+        "icon": "$(repo-clone)"
+      },
+      {
+        "command": "vsjj.openAllChanges",
+        "title": "Open All Changes",
+        "category": "Jujutsu",
+        "icon": "$(compare-changes)"
+      },
+      {
+        "command": "vsjj.discardAll",
+        "title": "Discard All Changes",
+        "category": "Jujutsu",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "vsjj.graphFocusCurrent",
+        "title": "Focus Current Commit",
+        "category": "Jujutsu",
+        "icon": "$(target)"
+      },
+      {
+        "command": "vsjj.push",
+        "title": "Push",
+        "category": "Jujutsu",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "vsjj.openChanges",
+        "title": "Open Changes",
+        "category": "Jujutsu",
+        "icon": "$(compare-changes)"
+      },
+      {
+        "command": "vsjj.graphNew",
+        "title": "New",
+        "category": "Jujutsu",
+        "icon": "$(add)"
+      },
+      {
+        "command": "vsjj.graphEdit",
+        "title": "Edit",
+        "category": "Jujutsu",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "vsjj.graphAbandon",
+        "title": "Abandon",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphSquash",
+        "title": "Squash Into Parent",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphNewChangeId",
+        "title": "Generate New Change ID",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphRebase",
+        "title": "Rebase",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.openFile",
+        "title": "Open File",
+        "category": "Jujutsu",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "vsjj.discardFile",
+        "title": "Discard Changes",
+        "category": "Jujutsu",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "vsjj.discardFolder",
+        "title": "Discard All Changes",
+        "category": "Jujutsu",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "vsjj.openFileChanges",
+        "title": "Open Changes",
+        "category": "Jujutsu",
+        "icon": "$(compare-changes)"
+      },
+      {
+        "command": "vsjj.addToGitignore",
+        "title": "Add to .gitignore",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.addFolderToGitignore",
+        "title": "Add to .gitignore",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.untrack",
+        "title": "Untrack",
+        "category": "Jujutsu",
+        "icon": "$(close)"
+      },
+      {
+        "command": "vsjj.untrackFolder",
+        "title": "Untrack",
+        "category": "Jujutsu",
+        "icon": "$(close)"
+      },
+      {
+        "command": "vsjj.openContainingFolder",
+        "title": "Open Containing Folder",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.revealInExplorer",
+        "title": "Reveal in Explorer View",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphFileOpenChanges",
+        "title": "Open Changes",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphFileOpenFile",
+        "title": "Open File",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphFileOpenContainingFolder",
+        "title": "Open Containing Folder",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphFileRevealInExplorer",
+        "title": "Reveal in Explorer View",
+        "category": "Jujutsu"
+      },
+      {
+        "command": "vsjj.graphExpandAll",
+        "title": "Expand All",
+        "category": "Jujutsu",
+        "icon": "$(expand-all)"
+      },
+      {
+        "command": "vsjj.graphCollapseAll",
+        "title": "Collapse All",
+        "category": "Jujutsu",
+        "icon": "$(collapse-all)"
+      },
+      {
+        "command": "vsjj.graphDescribe",
+        "title": "Describe",
+        "category": "Jujutsu",
+        "icon": "$(note)"
+      },
+      {
+        "command": "vsjj.graphDuplicate",
+        "title": "Duplicate",
+        "category": "Jujutsu"
+      }
+    ],
+    "views": {
+      "scm": [
+        {
+          "id": "vsjj.graph",
+          "type": "webview",
+          "name": "Graph",
+          "when": "scmProvider == vsjj",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "menus": {
+      "scm/title": [
+        {
+          "command": "vsjj.newChange",
+          "when": "scmProvider == vsjj",
+          "group": "navigation"
+        },
+        {
+          "command": "vsjj.sync",
+          "when": "scmProvider == vsjj",
+          "group": "navigation"
+        },
+        {
+          "command": "vsjj.refreshRepositories",
+          "when": "scmProvider == vsjj",
+          "group": "navigation"
+        },
+        {
+          "command": "vsjj.push",
+          "when": "scmProvider == vsjj",
+          "group": "1_header@2"
+        },
+        {
+          "command": "vsjj.clone",
+          "when": "scmProvider == vsjj",
+          "group": "1_header@3"
+        },
+        {
+          "command": "vsjj.checkout",
+          "when": "scmProvider == vsjj",
+          "group": "1_header@4"
+        },
+        {
+          "command": "vsjj.fetch",
+          "when": "scmProvider == vsjj",
+          "group": "1_header@5"
+        }
+      ],
+      "scm/resourceGroup/context": [
+        {
+          "command": "vsjj.openAllChanges",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "1_modification"
+        },
+        {
+          "command": "vsjj.discardAll",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "vsjj.openAllChanges",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "inline@1"
+        },
+        {
+          "command": "vsjj.discardAll",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "inline@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "vsjj.graphExpandAll",
+          "when": "view == vsjj.graph",
+          "group": "navigation@0"
+        },
+        {
+          "command": "vsjj.graphCollapseAll",
+          "when": "view == vsjj.graph",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vsjj.graphFocusCurrent",
+          "when": "view == vsjj.graph",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vsjj.push",
+          "when": "view == vsjj.graph",
+          "group": "navigation@3"
+        },
+        {
+          "command": "vsjj.refreshRepositories",
+          "when": "view == vsjj.graph",
+          "group": "navigation@4"
+        },
+        {
+          "command": "vsjj.sync",
+          "when": "view == vsjj.graph",
+          "group": "navigation@5"
+        }
+      ],
+      "scm/resourceFolder/context": [
+        {
+          "command": "vsjj.discardFolder",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "inline@1"
+        },
+        {
+          "command": "vsjj.untrackFolder",
+          "when": "scmProvider == vsjj && scmResourceGroup == trackedIgnored",
+          "group": "inline@1"
+        },
+        {
+          "command": "vsjj.discardFolder",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "vsjj.addFolderToGitignore",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "vsjj.untrackFolder",
+          "when": "scmProvider == vsjj",
+          "group": "1_modification@3"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "vsjj.openFile",
+          "when": "scmProvider == vsjj",
+          "group": "inline@1"
+        },
+        {
+          "command": "vsjj.discardFile",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "inline@2"
+        },
+        {
+          "command": "vsjj.untrack",
+          "when": "scmProvider == vsjj && scmResourceGroup == trackedIgnored",
+          "group": "inline@2"
+        },
+        {
+          "command": "vsjj.openFileChanges",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vsjj.openFile",
+          "when": "scmProvider == vsjj",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vsjj.discardFile",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "vsjj.addToGitignore",
+          "when": "scmProvider == vsjj && scmResourceGroup == changes",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "vsjj.untrack",
+          "when": "scmProvider == vsjj",
+          "group": "1_modification@3"
+        },
+        {
+          "command": "vsjj.openContainingFolder",
+          "when": "scmProvider == vsjj",
+          "group": "2_files@1"
+        },
+        {
+          "command": "vsjj.revealInExplorer",
+          "when": "scmProvider == vsjj",
+          "group": "2_files@2"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "vsjj.openChanges",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "group": "1_changes@1"
+        },
+        {
+          "command": "vsjj.graphNew",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "group": "2_actions@1"
+        },
+        {
+          "command": "vsjj.graphEdit",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "enablement": "!isImmutable",
+          "group": "2_actions@2"
+        },
+        {
+          "command": "vsjj.graphDescribe",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "enablement": "!isImmutable",
+          "group": "2_actions@3"
+        },
+        {
+          "command": "vsjj.graphSquash",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "enablement": "!isImmutable",
+          "group": "2_actions@4"
+        },
+        {
+          "command": "vsjj.graphDuplicate",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "group": "2_actions@5"
+        },
+        {
+          "command": "vsjj.graphAbandon",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "enablement": "!isImmutable",
+          "group": "2_actions@6"
+        },
+        {
+          "command": "vsjj.graphNewChangeId",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'revision'",
+          "enablement": "!isImmutable",
+          "group": "3_meta@1"
+        },
+        {
+          "command": "vsjj.graphFileOpenChanges",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'expansionFile'",
+          "group": "1_open@1"
+        },
+        {
+          "command": "vsjj.graphFileOpenFile",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'expansionFile'",
+          "group": "1_open@2"
+        },
+        {
+          "command": "vsjj.graphFileOpenContainingFolder",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'expansionFile'",
+          "group": "2_reveal@1"
+        },
+        {
+          "command": "vsjj.graphFileRevealInExplorer",
+          "when": "webviewId == 'vsjj.graph' && webviewSection == 'expansionFile'",
+          "group": "2_reveal@2"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Jujutsu",
+      "properties": {
+        "vsjj.defaultDoubleClickAction": {
+          "type": "string",
+          "enum": [
+            "smart",
+            "new",
+            "edit"
+          ],
+          "enumDescriptions": [
+            "'edit' if the change has an empty description or has a conflict, 'new' otherwise.",
+            "Always create a new child change.",
+            "Always edit the change."
+          ],
+          "default": "smart",
+          "description": "Default action when double-clicking a change in the graph view."
+        },
+        "vsjj.trackedIgnoredFiles": {
+          "type": "string",
+          "enum": [
+            "newlyAdded",
+            "all"
+          ],
+          "enumDescriptions": [
+            "Only show files that became tracked in the current commit (not tracked in the parent).",
+            "Show all tracked files that match a .gitignore pattern."
+          ],
+          "default": "newlyAdded",
+          "description": "Controls which tracked-but-ignored files are shown in the 'Tracked ignored files' section."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "files.exclude": {
+        "**/.jj": true
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "lint": "eslint",
+    "watch": "tsc -watch -p ./",
+    "package": "rm -f *.vsix && vsce package",
+    "install-vsc": "code --install-extension *.vsix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/node": "^22",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^9.13.0",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.39.0"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.45",
+    "ignore": "^7.0.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "allowScripts": {
+    "@vscode/vsce-sign@2.0.9": true,
+    "keytar@7.9.0": true
+  }
+}

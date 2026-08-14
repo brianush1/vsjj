@@ -1,0 +1,546 @@
+.graph-layout {
+  display: flex;
+  flex-direction: column;
+
+  height: 100vh;
+
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar */
+.scrollbar-track {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 100%;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 1s linear;
+}
+
+.scrollbar-track.visible {
+  opacity: 1;
+  transition: opacity 0.2s linear;
+}
+
+.scrollbar-thumb {
+  position: absolute;
+  right: 0;
+  width: 10px;
+  background: var(--vscode-scrollbarSlider-background);
+  min-height: 20px;
+}
+
+.scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+.scrollbar-thumb.active {
+  background: var(--vscode-scrollbarSlider-activeBackground);
+}
+
+.graph-row {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  &:hover {
+    background: var(--vscode-list-hoverBackground);
+  }
+
+  &.selected {
+    background: var(--vscode-list-activeSelectionBackground);
+    color: var(--vscode-list-activeSelectionForeground);
+
+    & .graph-meta,
+    & .change-id {
+      color: color-mix(
+        in srgb,
+        var(--vscode-list-activeSelectionForeground),
+        30% transparent
+      );
+    }
+  }
+}
+
+.graph-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--vscode-descriptionForeground);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.change-id {
+  color: var(--vscode-descriptionForeground);
+  font-size: 1em;
+  font-weight: 300;
+
+  background: none;
+  padding: 0;
+
+  & > .short-prefix {
+    font-weight: 700;
+  }
+
+  & > .rest {
+    opacity: 0.75;
+  }
+}
+
+/* SVG graph nodes */
+svg.graph-node {
+  position: absolute;
+  left: 8px;
+  top: calc(50% - 7px);
+
+  & circle {
+    stroke: var(--vscode-charts-foreground);
+    fill: none;
+  }
+
+  &.immutable polygon {
+    fill: var(--vscode-list-activeSelectionBackground);
+  }
+
+  &.elided path {
+    stroke: var(--vscode-descriptionForeground);
+  }
+
+  &.conflict line {
+    stroke: var(--vscode-editorWarning-foreground);
+  }
+
+  .selected > & circle {
+    stroke: var(--vscode-list-activeSelectionForeground);
+  }
+
+  .selected > &.immutable polygon {
+    fill: var(--vscode-list-activeSelectionForeground);
+  }
+
+  .selected > &.conflict line {
+    stroke: var(--vscode-list-activeSelectionForeground);
+  }
+}
+
+/* Span graph node (rebase preview fallback) */
+span.graph-node {
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 5px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid var(--vscode-charts-foreground);
+
+  .selected > & {
+    border-color: var(--vscode-list-activeSelectionForeground);
+  }
+
+  &.published {
+    background: var(--vscode-charts-foreground);
+  }
+
+  .selected > &.published {
+    background: var(--vscode-list-activeSelectionForeground);
+  }
+}
+
+.connector-vertical {
+  position: absolute;
+  z-index: 200;
+
+  left: 14px;
+
+  width: 2px;
+  height: calc(50% - 7px);
+  background: var(--vscode-charts-foreground);
+
+  .selected > & {
+    background: var(--vscode-list-activeSelectionForeground);
+  }
+}
+
+.graph-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  width: 0;
+  flex-grow: 1;
+  padding: 2px 16px;
+}
+
+.conflict-badge {
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--vscode-editorWarning-foreground);
+
+  .selected & {
+    color: var(--vscode-list-activeSelectionForeground);
+  }
+}
+
+.graph-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.graph-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.graph-title-special {
+  font-style: italic;
+}
+
+.graph-badges {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.bookmark-badge {
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--vscode-charts-purple);
+  border: 1px solid var(--vscode-charts-purple);
+  border-radius: 3px;
+  padding: 0 4px;
+
+  .selected & {
+    color: var(--vscode-list-activeSelectionForeground);
+    border-color: var(--vscode-list-activeSelectionForeground);
+  }
+}
+
+/* Push button */
+
+.push-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--vscode-icon-foreground);
+  padding: 0;
+  flex-shrink: 0;
+  margin-right: 16px;
+}
+
+.push-btn:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+.selected .push-btn {
+  color: var(--vscode-list-activeSelectionForeground);
+}
+
+/* Push highlight on ancestor graph nodes */
+
+.graph-row.push-highlight > span.graph-node {
+  background: var(--vscode-list-activeSelectionBackground);
+  border-color: var(--vscode-list-activeSelectionBackground);
+  filter: drop-shadow(0 0 3px var(--vscode-list-activeSelectionBackground));
+}
+
+.graph-row.push-highlight.selected > span.graph-node {
+  background: var(--vscode-list-activeSelectionForeground);
+  border-color: var(--vscode-list-activeSelectionForeground);
+  filter: drop-shadow(0 0 3px var(--vscode-list-activeSelectionForeground));
+}
+
+.graph-row.push-highlight > svg.graph-node.immutable {
+  filter: drop-shadow(0 0 3px var(--vscode-list-activeSelectionBackground));
+}
+
+.graph-row.push-highlight.selected > svg.graph-node.immutable {
+  filter: drop-shadow(0 0 3px var(--vscode-list-activeSelectionForeground));
+}
+
+.graph-row.push-highlight > svg.graph-node.conflict {
+  filter: drop-shadow(0 0 3px var(--vscode-editorWarning-foreground));
+}
+
+.graph-row.push-highlight.selected > svg.graph-node.conflict {
+  filter: drop-shadow(0 0 3px var(--vscode-list-activeSelectionForeground));
+}
+
+.graph-row.push-highlight > svg.graph-node.elided {
+  filter: drop-shadow(0 0 3px var(--vscode-descriptionForeground));
+}
+
+/* Expanded commit details */
+
+.graph-row.expanded .graph-badges {
+  display: none;
+}
+
+.graph-expansion-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  min-height: 22px;
+  user-select: none;
+
+  &:hover {
+    background: var(--vscode-list-hoverBackground);
+  }
+}
+
+.expansion-bookmark {
+  gap: 4px;
+  color: var(--vscode-charts-purple);
+
+  & > .codicon {
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.8;
+  }
+
+  & > .bookmark-delete-btn {
+    display: none;
+    margin-left: auto;
+    margin-right: 16px;
+  }
+
+  &:hover > .bookmark-delete-btn {
+    display: flex;
+  }
+}
+
+.expansion-bookmark-action {
+  gap: 4px;
+  color: var(--vscode-descriptionForeground);
+  cursor: pointer;
+  font-style: italic;
+
+  & > .codicon {
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.8;
+  }
+}
+
+.graph-expansion-item.expansion-separator {
+  height: 8px;
+  min-height: 8px;
+  pointer-events: none;
+}
+
+.expansion-separator-line {
+  width: 100%;
+  height: 1px;
+  background: var(--vscode-foreground);
+  opacity: 0.25;
+  margin-right: 14px;
+}
+
+.expanded-file {
+  cursor: pointer;
+  padding-right: 16px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.file-info > .codicon {
+  flex-shrink: 0;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.file-name {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.file-folder {
+  color: var(--vscode-descriptionForeground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 4px;
+  font-size: 0.9em;
+}
+
+.selected .file-folder {
+  color: color-mix(
+    in srgb,
+    var(--vscode-list-activeSelectionForeground),
+    30% transparent
+  );
+}
+
+.file-actions {
+  display: none;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0 4px;
+}
+
+.expanded-file:hover .file-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.file-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--vscode-icon-foreground);
+  padding: 0;
+}
+
+.file-action-btn:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+.file-status {
+  font-weight: 600;
+  opacity: 0.75;
+  flex-shrink: 0;
+  font-size: 90%;
+  width: 1.2em;
+  text-align: right;
+  margin-left: 4px;
+}
+
+.expanded-file-a {
+  color: var(--vscode-gitDecoration-addedResourceForeground);
+}
+.expanded-file-d {
+  color: var(--vscode-gitDecoration-deletedResourceForeground);
+}
+.expanded-file-m {
+  color: var(--vscode-gitDecoration-modifiedResourceForeground);
+}
+.expanded-file-r {
+  color: var(--vscode-gitDecoration-modifiedResourceForeground);
+}
+.expanded-file-c {
+  color: var(--vscode-gitDecoration-addedResourceForeground);
+}
+
+.file-action-btn {
+  color: var(--vscode-icon-foreground);
+}
+
+.expanded-loading,
+.expanded-no-files {
+  font-style: italic;
+  color: var(--vscode-descriptionForeground);
+  font-size: 0.9em;
+  padding: 1px 4px;
+}
+
+/* Drag-and-drop rebase */
+
+.graph-row.drop-indicator {
+  background: var(--vscode-list-dropBackground);
+  box-shadow:
+    inset 0 2px 0 0 var(--vscode-foreground),
+    inset 0 4px 0 0 var(--vscode-list-activeSelectionForeground);
+}
+
+.graph-row.drop-indicator.selected {
+  background: var(--vscode-list-activeSelectionBackground);
+}
+
+.graph-row.rebase-ghost {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.graph-row.rebase-preview {
+  background: var(--vscode-list-hoverBackground);
+  border-left: 3px solid var(--vscode-focusBorder);
+}
+
+.rebase-actions {
+  display: flex;
+  gap: 4px;
+  padding-right: 8px;
+  flex-shrink: 0;
+}
+
+.rebase-actions button {
+  background: none;
+  border: 1px solid;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.rebase-actions .rebase-confirm {
+  color: var(--vscode-testing-iconPassed);
+  border-color: var(--vscode-testing-iconPassed);
+}
+
+.rebase-actions .rebase-confirm:hover {
+  background: color-mix(
+    in srgb,
+    var(--vscode-testing-iconPassed),
+    85% transparent
+  );
+}
+
+.rebase-actions .rebase-cancel {
+  color: var(--vscode-editorError-foreground);
+  border-color: var(--vscode-editorError-foreground);
+}
+
+.rebase-actions .rebase-cancel:hover {
+  background: color-mix(
+    in srgb,
+    var(--vscode-editorError-foreground),
+    85% transparent
+  );
+}
